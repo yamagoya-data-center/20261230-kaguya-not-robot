@@ -3,50 +3,29 @@ package server
 
 import (
 	"context"
-	"fmt"
+	"log"
 	"net"
 	"net/http"
-	"os"
 	"time"
 )
 
-type response struct {
+type statusRecorder struct {
 	http.ResponseWriter
 
 	status int
 }
 
-func (w *response) WriteHeader(status int) {
-	if w.status == 0 {
-		w.status = status
-		w.ResponseWriter.WriteHeader(status)
-	}
-}
-
-func (w *response) Write(data []byte) (int, error) {
-	if w.status == 0 {
-		w.status = http.StatusOK
-	}
-	return w.ResponseWriter.Write(data)
+func (w *statusRecorder) WriteHeader(status int) {
+	w.status = status
+	w.ResponseWriter.WriteHeader(status)
 }
 
 func accessLog(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
-		fmt.Fprintln(os.Stdout, "<--", r.Method, r.URL.Path)
-		out := &response{ResponseWriter: w, status: 0}
-		next.ServeHTTP(out, r)
-		if out.status == 0 {
-			out.status = http.StatusOK
-		}
-		fmt.Fprintf(
-			os.Stdout,
-			"--> %s %s %d %dms\n",
-			r.Method,
-			r.URL.Path,
-			out.status,
-			time.Since(start).Milliseconds(),
-		)
+		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
+		next.ServeHTTP(rec, r)
+		log.Printf("%s %s %d %dms", r.Method, r.URL.Path, rec.status, time.Since(start).Milliseconds())
 	})
 }
 
@@ -69,7 +48,7 @@ func Run(handler http.Handler) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintln(os.Stdout, "http://"+listener.Addr().String())
+	log.Printf("listening on http://%s", listener.Addr())
 	const timeout = 10 * time.Second
 	srv := http.Server{
 		Handler:           accessLog(uncached(handler)),

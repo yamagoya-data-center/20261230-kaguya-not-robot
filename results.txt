@@ -6,23 +6,6 @@
     others - 0
   Throughput:     1.15MB/s
 
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
---> GET /menu.html 200 2ms
-
 03-slow 1 Statistics        Avg      Stdev        Max
   Reqs/sec         4.04      13.30      54.22
   Latency      252.38ms     1.20ms   255.24ms
@@ -30,23 +13,6 @@
     1xx - 0, 2xx - 8, 3xx - 0, 4xx - 0, 5xx - 0
     others - 0
   Throughput:     2.43KB/s
-
-<-- GET /menu.html
---> GET /menu.html 200 254ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 250ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 252ms
 
 03-slow 2 Statistics        Avg      Stdev        Max
   Reqs/sec        12.29      49.23     324.59
@@ -56,23 +22,6 @@
     others - 0
   Throughput:     4.87KB/s
 
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 251ms
---> GET /menu.html 200 251ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 251ms
---> GET /menu.html 200 251ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 251ms
---> GET /menu.html 200 251ms
-
 03-slow 8 Statistics        Avg      Stdev        Max
   Reqs/sec        51.11     177.65     664.37
   Latency      253.04ms    20.00us   253.06ms
@@ -80,23 +29,6 @@
     1xx - 0, 2xx - 8, 3xx - 0, 4xx - 0, 5xx - 0
     others - 0
   Throughput:    19.38KB/s
-
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
 
 04-busy 1 Statistics        Avg      Stdev        Max
   Reqs/sec         4.00      13.18      55.26
@@ -106,23 +38,6 @@
     others - 0
   Throughput:     2.43KB/s
 
-<-- GET /menu.html
---> GET /menu.html 200 253ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 250ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 251ms
-<-- GET /menu.html
---> GET /menu.html 200 250ms
-
 04-busy 2 Statistics        Avg      Stdev        Max
   Reqs/sec         9.85      34.86     198.61
   Latency      252.90ms     2.01ms   256.42ms
@@ -130,23 +45,6 @@
     1xx - 0, 2xx - 8, 3xx - 0, 4xx - 0, 5xx - 0
     others - 0
   Throughput:     4.85KB/s
-
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 255ms
---> GET /menu.html 200 255ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 250ms
---> GET /menu.html 200 250ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 250ms
---> GET /menu.html 200 250ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 200 252ms
---> GET /menu.html 200 252ms
 
 04-busy 8 Statistics        Avg      Stdev        Max
   Reqs/sec        32.70      79.63     284.41
@@ -156,23 +54,6 @@
     others - 0
   Throughput:    11.34KB/s
 
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 503 0ms
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 503 0ms
---> GET /menu.html 503 0ms
---> GET /menu.html 503 0ms
-<-- GET /menu.html
---> GET /menu.html 503 0ms
---> GET /menu.html 503 0ms
---> GET /menu.html 200 253ms
---> GET /menu.html 200 253ms
-
 06-menu 8 Statistics        Avg      Stdev        Max
   Reqs/sec      4113.55       0.00    4113.55
   Latency        1.04ms   442.22us     1.85ms
@@ -181,23 +62,6 @@
     others - 0
   Throughput:     1.44MB/s
 
-<-- GET /menu.html
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
-<-- GET /menu.html
---> GET /menu.html 429 0ms
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
---> GET /menu.html 200 1ms
---> GET /menu.html 200 1ms
-
 06-menu 1 Statistics        Avg      Stdev        Max
   Reqs/sec      3566.19       0.00    3566.19
   Latency      264.25us   455.07us     1.46ms
@@ -205,20 +69,3 @@
     1xx - 0, 2xx - 2, 3xx - 0, 4xx - 6, 5xx - 0
     others - 0
   Throughput:     1.25MB/s
-
-<-- GET /menu.html
---> GET /menu.html 200 1ms
-<-- GET /menu.html
---> GET /menu.html 200 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
-<-- GET /menu.html
---> GET /menu.html 429 0ms
