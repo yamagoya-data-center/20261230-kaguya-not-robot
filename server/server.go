@@ -3,7 +3,7 @@ package server
 
 import (
 	"context"
-	"log" //nolint:depguard // 実習では1行で読める標準のログを使う
+	"log" //nolint:depguard // アクセスログを1リクエスト1行で出すため、標準のlogを使う
 	"net"
 	"net/http"
 	"time"
@@ -25,7 +25,7 @@ func accessLog(next http.Handler) http.Handler {
 		start := time.Now()
 		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
 		next.ServeHTTP(rec, r)
-		//nolint:gosec // 改行はEscapedPathでエスケープされる
+		//nolint:gosec // パスに含まれる改行はEscapedPathでエスケープされる
 		log.Printf("%s %s %d %dms", r.Method, r.URL.EscapedPath(), rec.status, time.Since(start).Milliseconds())
 	})
 }

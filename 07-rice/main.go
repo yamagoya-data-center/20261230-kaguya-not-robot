@@ -21,7 +21,7 @@ func main() {
 
 func routes(files http.Handler) *http.ServeMux {
 	mux := http.NewServeMux()
-	// ご飯の画像だけを数える
+	// ご飯の画像へのリクエストだけを数える
 	mux.Handle("GET /rice.png", rateLimit(files))
 	mux.Handle("GET /", files)
 	return mux

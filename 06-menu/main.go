@@ -21,9 +21,9 @@ func main() {
 
 func routes(files http.Handler) *http.ServeMux {
 	mux := http.NewServeMux()
-	// メニューのHTMLだけを数える
+	// メニューのHTMLへのリクエストだけを数える
 	mux.Handle("GET /menu.html", rateLimit(files))
-	// 画像は制限しない
+	// 画像などは回数を制限しない
 	mux.Handle("GET /", files)
 	return mux
 }

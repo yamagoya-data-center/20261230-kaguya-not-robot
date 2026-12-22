@@ -20,9 +20,9 @@ func main() {
 
 func routes(files http.Handler) *http.ServeMux {
 	mux := http.NewServeMux()
-	// ご飯の画像だけ3秒待つ
+	// ご飯の画像は3秒待ってから返す
 	mux.Handle("GET /rice.png", delayed(files))
-	// ほかはすぐに返す
+	// ほかのファイルは待たずに返す
 	mux.Handle("GET /", files)
 	return mux
 }

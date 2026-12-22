@@ -21,7 +21,7 @@ func main() {
 
 func routes(files http.Handler) *http.ServeMux {
 	mux := http.NewServeMux()
-	// メニューも画像もまとめて数える
+	// HTMLと画像へのリクエストをまとめて数える
 	mux.Handle("GET /", rateLimit(files))
 	return mux
 }

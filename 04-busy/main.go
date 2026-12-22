@@ -37,12 +37,12 @@ func delayed(next http.Handler) http.Handler {
 func limitConcurrent(next http.Handler) http.Handler {
 	var limit limiter
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// すでに2件処理中なら待たずに断る
+		// すでに2件処理中なら503を返す
 		if !limit.start() {
 			http.Error(w, "Service Unavailable", http.StatusServiceUnavailable)
 			return
 		}
-		// 処理が終わったら1件分空ける
+		// 終わったら処理中の件数を1つ減らす
 		defer limit.finish()
 		next.ServeHTTP(w, r)
 	})
