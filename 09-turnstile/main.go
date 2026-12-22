@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"html/template"
 	"net/http"
 	"net/url"
 	"os"
@@ -76,8 +77,13 @@ func (s shop) reserve(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	fmt.Fprintf(w, "8月29日 %d:00から%d名での申し込みを受け付けました（実習用）", hour, n)
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	page := template.Must(template.New("accepted").Parse(
+		"8月29日 {{.Hour}}:00から{{.Guests}}名での申し込みを受け付けました（実習用）",
+	))
+	if err = page.Execute(w, map[string]int{"Hour": hour, "Guests": n}); err != nil {
+		http.Error(w, "受付結果を表示できませんでした", http.StatusInternalServerError)
+	}
 }
 
 func (s shop) verify(ctx context.Context, token string) (bool, error) {
