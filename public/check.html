@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>予約の申し込み</title>
+<h1>予約の申し込み</h1>
+<form method="post" action="/reserve">
+  <p>希望日　8月29日</p>
+  <label for="time">時間</label>
+  <select id="time" name="time">
+    <option>18:00</option>
+    <option>19:00</option>
+  </select>
+  <label for="guests">人数</label>
+  <input id="guests" name="guests" type="number" min="1" max="4" value="2" required />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+  <button>申し込む</button>
+</form>
