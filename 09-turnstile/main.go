@@ -1,0 +1,117 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/url"
+	"os"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/yamagoya-data-center/20261230-kaguya-not-robot/server"
+)
+
+type shop struct {
+	client    *http.Client
+	verifyURL string
+}
+
+func main() {
+	files := http.FileServer(http.Dir("public"))
+	mux := routes(files)
+	if err := server.Run(mux); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+func routes(files http.Handler) *http.ServeMux {
+	mux := http.NewServeMux()
+	const timeout = 5 * time.Second
+	store := shop{
+		client:    &http.Client{Timeout: timeout},
+		verifyURL: "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+	}
+	mux.HandleFunc("POST /reserve", store.reserve)
+	mux.Handle("GET /", files)
+	return mux
+}
+
+func (s shop) reserve(w http.ResponseWriter, r *http.Request) {
+	slot := r.PostFormValue("time")
+	guests := r.PostFormValue("guests")
+	var hour int
+	switch slot {
+	case "18:00":
+		hour = 18
+	case "19:00":
+		hour = 19
+	default:
+		http.Error(w, "時間を選んでください", http.StatusBadRequest)
+		return
+	}
+	n, err := strconv.Atoi(guests)
+	// 人数は1〜4名の整数に限る
+	if err != nil || n < 1 || n > 4 {
+		http.Error(w, "人数は1〜4名です", http.StatusBadRequest)
+		return
+	}
+	token := r.PostFormValue("cf-turnstile-response")
+	if token == "" {
+		http.Error(w, "確認が済んでいません", http.StatusBadRequest)
+		return
+	}
+	ok, err := s.verify(r.Context(), token)
+	// 検証結果を取得できなかった
+	if err != nil {
+		http.Error(w, "確認できませんでした", http.StatusServiceUnavailable)
+		return
+	}
+	// 検証結果が「無効」だった
+	if !ok {
+		http.Error(w, "もう一度確認してください", http.StatusForbidden)
+		return
+	}
+
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	fmt.Fprintf(w, "8月29日 %d:00から%d名の申し込みを受け付けました（実習用）", hour, n)
+}
+
+func (s shop) verify(ctx context.Context, token string) (bool, error) {
+	const secret = "1x0000000000000000000000000000000AA"
+	form := url.Values{}
+	form.Set("secret", secret)
+	form.Set("response", token)
+
+	req, err := http.NewRequestWithContext(
+		ctx, http.MethodPost,
+		s.verifyURL,
+		strings.NewReader(form.Encode()),
+	)
+	if err != nil {
+		return false, fmt.Errorf("create verification request: %w", err)
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	res, err := s.client.Do(req)
+	if err != nil {
+		return false, fmt.Errorf("verify token: %w", err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return false, fmt.Errorf("HTTP %d", res.StatusCode)
+	}
+	var result struct {
+		Success *bool `json:"success"`
+	}
+	err = json.NewDecoder(res.Body).Decode(&result)
+	if err != nil {
+		return false, fmt.Errorf("decode verification result: %w", err)
+	}
+	if result.Success == nil {
+		return false, fmt.Errorf("missing success field")
+	}
+	return *result.Success, nil
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>クリックの記録</title>
+<button>メニュー</button>
+<button>予約</button>
+<pre></pre>
+<script>
+  const log = document.querySelector("pre");
+  let last;
+  for (const button of document.querySelectorAll("button")) {
+    button.onclick = (event) => {
+      const now = event.timeStamp;
+      const name = button.textContent;
+      if (last === undefined) {
+        log.textContent = name + "\n";
+      } else {
+        const ms = Math.round(now - last);
+        log.textContent += name + " " + ms + "ms\n";
+      }
+      last = now;
+    };
+  }
+</script>
