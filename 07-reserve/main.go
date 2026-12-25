@@ -34,11 +34,11 @@ func routes(files http.Handler) *http.ServeMux {
 func startSession(limit *limiter, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !limit.known(sessionID(r)) {
-			// 推測されにくいランダムな文字列を作る
+			// 第三者による推測が困難なランダムな文字列を作る
 			id := rand.Text()
 			limit.add(id)
-			// Cookieとしてブラウザに保存させる
-			//nolint:gosec // 自分のPCの中だけで動かし、httpで通信するため、Secureは付けない
+			// Cookieとしてブラウザに保存するように指示する
+			//nolint:gosec // 自分のPCの中だけで動かしてHTTPで通信するため、Secure属性は付けない
 			http.SetCookie(w, &http.Cookie{
 				Name: "session", Value: id, Path: "/",
 				HttpOnly: true, SameSite: http.SameSiteLaxMode,
@@ -83,7 +83,7 @@ func reserve(limit *limiter) http.Handler {
 		}
 		ip, _, err := net.SplitHostPort(r.RemoteAddr)
 		if err != nil {
-			http.Error(w, "送信元を確認できませんでした", http.StatusInternalServerError)
+			http.Error(w, "送信元のIPアドレスを取得できませんでした", http.StatusInternalServerError)
 			return
 		}
 		// どちらかの上限を超えたら429を返す

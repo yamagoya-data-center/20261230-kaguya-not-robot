@@ -62,7 +62,7 @@ func (s shop) reserve(w http.ResponseWriter, r *http.Request) {
 	}
 	token := r.PostFormValue("cf-turnstile-response")
 	if token == "" {
-		http.Error(w, "確認が済んでいません", http.StatusBadRequest)
+		http.Error(w, "Turnstileの確認が完了していません", http.StatusBadRequest)
 		return
 	}
 	ok, err := s.verify(r.Context(), token)

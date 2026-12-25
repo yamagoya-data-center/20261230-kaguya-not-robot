@@ -6,7 +6,7 @@ import (
 )
 
 const (
-	// 1時間に受け付ける申し込みの件数。
+	// 1時間に受け付ける申し込みの件数.
 	maxPerSession = 3
 	maxPerIP      = 20
 )
