@@ -79,7 +79,7 @@ func (s shop) reserve(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	page := template.Must(template.New("accepted").Parse(
-		"8月29日 {{.Hour}}:00から{{.Guests}}名での申し込みを受け付けました（実習用）",
+		"8月29日 {{.Hour}}:00から{{.Guests}}名での申し込みを受け付けました（サンプル）",
 	))
 	if err = page.Execute(w, map[string]int{"Hour": hour, "Guests": n}); err != nil {
 		http.Error(w, "受付結果を表示できませんでした", http.StatusInternalServerError)
