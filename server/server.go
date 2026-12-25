@@ -31,6 +31,7 @@ func accessLog(next http.Handler) http.Handler {
 }
 
 // Each reload should reach the exercise, even when the browser has a cached copy.
+// Automatic favicon requests are answered here so they stay out of the access log.
 func uncached(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
@@ -52,7 +53,7 @@ func Run(handler http.Handler) error {
 	log.Printf("listening on http://%s", listener.Addr())
 	const timeout = 10 * time.Second
 	srv := http.Server{
-		Handler:           accessLog(uncached(handler)),
+		Handler:           uncached(accessLog(handler)),
 		ReadTimeout:       timeout,
 		ReadHeaderTimeout: timeout,
 		WriteTimeout:      timeout,
