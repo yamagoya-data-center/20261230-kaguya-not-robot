@@ -6,7 +6,6 @@ import (
 )
 
 const (
-	// 1時間に受け付ける申し込みの件数.
 	maxPerSession = 3
 	maxPerIP      = 20
 )
@@ -39,14 +38,12 @@ func newLimiter() *limiter {
 	return &limiter{mu: sync.Mutex{}, sessions: map[string]*counter{}, ips: map[string]*counter{}}
 }
 
-// add registers a session ID issued by this server.
 func (l *limiter) add(session string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	l.sessions[session] = new(counter)
 }
 
-// known reports whether this server issued the session ID.
 func (l *limiter) known(session string) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()

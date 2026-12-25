@@ -37,8 +37,8 @@ func startSession(limit *limiter, next http.Handler) http.Handler {
 			// 第三者による推測が困難なランダムな文字列を作る
 			id := rand.Text()
 			limit.add(id)
-			// Cookieとしてブラウザに保存するように指示する
-			//nolint:gosec // 自分のPCの中だけで動かしてHTTPで通信するため、Secure属性は付けない
+			// Cookieとしてブラウザに保存させる
+			//nolint:gosec // HTTPで動かすため、Secure属性は付けない
 			http.SetCookie(w, &http.Cookie{
 				Name: "session", Value: id, Path: "/",
 				HttpOnly: true, SameSite: http.SameSiteLaxMode,
